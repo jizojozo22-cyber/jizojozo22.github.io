@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bengkel ECU </title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <!-- Animate.css for smooth animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        /* Reset dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #0f0f0f;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1b1b1b, #0f0f0f);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header img {
+            height: 60px;
+        }
+
+        nav a {
+            margin-left: 30px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff3f3f;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: 100vh;
+            background: url('https://images.unsplash.com/photo-1558981403-cd90b6f813e3?auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #ff3f3f;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+
+        .hero a {
+            background: #ff3f3f;
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero a:hover {
+            background: #e22e2e;
+        }
+
+        /* Section */
+        section {
+            padding: 80px 50px;
+        }
+
+        section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #ff3f3f;
+        }
+
+        /* About */
+        .about {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about img {
+            width: 400px;
+            border-radius: 10px;
+            margin: 20px;
+        }
+
+        .about div {
+            max-width: 600px;
+            margin: 20px;
+        }
+
+        /* Services */
+        .services {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        .service-card {
+            background: #1b1b1b;
+            padding: 30px;
+            margin: 20px;
+            border-radius: 10px;
+            text-align: center;
+            width: 250px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px #ff3f3f;
+        }
+
+        .service-card img {
+            width: 80px;
+            margin-bottom: 20px;
+        }
+
+        /* Contact */
+        .contact form {
+            max-width: 600px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact input, .contact textarea {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .contact button {
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            background: #ff3f3f;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .contact button:hover {
+            background: #e22e2e;
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            text-align: center;
+            padding: 20px;
+            color: #aaa;
+        }
+
+        /* Animations */
+        .animate__fadeInUp {
+            --animate-duration: 1.5s;
+        }
+
+        .animate__fadeInLeft {
+            --animate-duration: 1.5s;
+        }
+
+        .animate__fadeInRight {
+            --animate-duration: 1.5s;
+        }
+
+        /* Responsive */
+        @media(max-width: 768px) {
+            .about {
+                flex-direction: column;
+            }
+
+            .services {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            header {
+                flex-direction: column;
+            }
+
+            nav a {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <img src="https://i.ibb.co/1J7nXjK/logo.png" alt="Logo Bengkel ECU">
+        <nav>
+            <a href="#about">Tentang</a>
+            <a href="#services">Layanan</a>
+            <a href="#contact">Kontak 085863130238</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content animate__animated animate__fadeInUp">
+            <h1>Bengkel ECU </h1>
+            <p>Solusi Optimal ECU & Kendaraan Anda</p>
+            <a href="#contact">Hubungi Kami</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="animate__animated animate__fadeInUp">Tentang Kami 085863130238</h2>
+        <div class="about">
+            <img src="https://images.unsplash.com/photo-1597008968318-8bfe6a97e4b7?auto=format&fit=crop&w=800&q=80" alt="Bengkel ECU" class="animate__animated animate__fadeInLeft">
+            <div class="animate__animated animate__fadeInRight">
+                <p>Bengkel ECU Keren adalah pusat servis dan tuning ECU mobil  modern. Kami menggunakan teknologi terbaru untuk meningkatkan performa, efisiensi, dan keandalan kendaraan Anda. Dengan tim teknisi berpengalaman, kendaraan Anda berada di tangan profesional.</p>
+                <p>Kami menyediakan layanan diagnostik, dan solusi elektronik kendaraan lainnya.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+
+            <div class="service-card animate__animated animate__fadeInUp">
+                <img src="https://img.icons8.com/ios-filled/100/ff3f3f/mechanic.png" alt="Diagnostik">
+                <h3>Diagnostik</h3>
+                <p>Mendeteksi masalah elektronik kendaraan dengan alat diagnosa canggih.</p>
+            </div>
+            <div class="service-card animate__animated animate__fadeInUp">
+                <img src="https://img.icons8.com/ios-filled/100/ff3f3f/settings.png" alt="Custom ECU">
+                <h3>Custom ECU</h3>
+                <p>Membuat setting ECU sesuai kebutuhan spesifik kendaraan Anda.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="animate__animated animate__fadeInUp">Kontak Kami</h2>
+        <div class="contact animate__animated animate__fadeInUp">
+            <form>
+                <input type="text" placeholder="Nama Lengkap" required>
+                <input type="email" placeholder="Email" required>
+                <textarea placeholder="Pesan" rows="6" required></textarea>
+                <button type="submit">Kirim Pesan</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 Bengkel ECU Keren. All rights reserved.
+    </footer>
+</body>
+</html>
+
+
+
+
+
+<
+
+
+
+
